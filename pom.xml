@@ -25,6 +25,17 @@
 		<tag>HEAD</tag>
 	</scm>
 
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<maven.compiler.source>12</maven.compiler.source>
+		<maven.compiler.target>12</maven.compiler.target>
+		<!-- Note the artifact version should be in sync on release -->
+		<logback.version>1.5.32</logback.version>
+		<slf4j.version>2.0.17</slf4j.version>
+		<!-- Same value for all Log Connectors -->
+		<connector-type>baxter-log-connector</connector-type>
+	</properties>
+
 	<dependencyManagement>
 
 		<dependencies>
@@ -74,28 +85,6 @@
 	</dependencies>
 
 	<profiles>
-
-		<profile>
-			<id>Distribution-CloudBees</id>
-			<distributionManagement>
-				<site>
-					<id>cloudbees-private-repository</id>
-					<name>Baxter Projects Site</name>
-					<url>dav:https://repository-baxter.forge.cloudbees.com/private/sites/logback-connector/</url>
-				</site>
-			</distributionManagement>
-		</profile>
-
-		<profile>
-			<id>Distribution-Baxter</id>
-			<distributionManagement>
-				<site>
-					<id>qa-apache</id>
-					<url>scp://qa.baxtersol.bit/var/www/products/logback-connector/</url>
-				</site>
-			</distributionManagement>
-		</profile>
-
 		<profile>
 			<id>TARGZ</id>
 			<activation>
@@ -180,16 +169,5 @@
 		</profile>
 
 	</profiles>
-
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<maven.compiler.source>1.8</maven.compiler.source>
-		<maven.compiler.target>1.8</maven.compiler.target>
-		<!-- Note the artifact version should be in sync on release -->
-		<logback.version>1.2.6</logback.version>
-		<slf4j.version>1.7.32</slf4j.version>
-		<!-- Same value for all Log Connectors -->
-		<connector-type>baxter-log-connector</connector-type>
-	</properties>
-
+	
 </project>
